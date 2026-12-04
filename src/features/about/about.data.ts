@@ -1,4 +1,4 @@
-import { Brain, Cpu, Eye, LayoutDashboard, type LucideIcon } from "lucide-react";
+import { Brain, BrainCircuit, Cpu, Eye, LayoutDashboard, type LucideIcon } from "lucide-react";
 
 // Headline split into colored segments so the typing effect can preserve the
 // two-tone styling while revealing one character at a time.
@@ -17,8 +17,9 @@ export const headlineSegments = [
 ];
 
 export const highlights: { icon: LucideIcon; label: string }[] = [
+  { icon: BrainCircuit, label: "Artificial Intelligence" },
+  { icon: Cpu, label: "Machine Learning" },
   { icon: Brain, label: "Deep Learning" },
   { icon: Eye, label: "Computer Vision" },
-  { icon: Cpu, label: "Machine Learning" },
   { icon: LayoutDashboard, label: "Business Applications" },
 ];

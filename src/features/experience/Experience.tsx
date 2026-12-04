@@ -60,7 +60,7 @@ const Experience = () => {
     <section
       id="experience"
       ref={sectionRef}
-      className="relative overflow-hidden pb-14 pt-2 sm:pb-16 sm:pt-3 md:pb-24 md:pt-6 lg:pb-32 lg:pt-10"
+      className="relative flex min-h-[70vh] items-start overflow-hidden pb-12 pt-11 sm:pb-14 sm:pt-11 md:pb-16 md:pt-11 lg:pb-20 lg:pt-11"
     >
       {/* experience network graphic anchored to the left, fading toward the center */}
       <div
@@ -75,15 +75,16 @@ const Experience = () => {
             "linear-gradient(to right, rgba(0,0,0,1), transparent 85%)",
         }}
       />
-      <div className="container relative z-10 mx-auto px-4 sm:px-6">
-        <div data-reveal className="mx-auto flex max-w-6xl items-center gap-4">
+        <div className="container relative z-10 mx-auto w-full px-4 sm:px-6">
+        <div data-reveal className="mx-auto flex max-w-6xl translate-y-14 items-center justify-center gap-4 text-center">
           <span className="h-px w-10 bg-primary" />
-          <span className="shimmer-text text-base font-semibold uppercase tracking-[0.4em] sm:text-lg md:text-xl">
-            My Experience
+          <span className="text-base font-semibold uppercase tracking-[0.4em] sm:text-lg md:text-xl">
+            <span className="text-white">My </span><span className="shimmer-text text-primary">Experience</span>
           </span>
+          <span className="h-px w-10 bg-primary" />
         </div>
 
-        <div className="mx-auto mt-8 grid max-w-6xl grid-cols-1 gap-10 sm:mt-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
+        <div className="mx-auto mt-8 grid w-full max-w-6xl grid-cols-1 items-center gap-8 sm:mt-8 md:gap-10 lg:mt-28 lg:grid-cols-[1.2fr_1fr] lg:gap-12">
           {/* Stacked, highlight-on-active list of companies */}
           <div className="flex flex-col gap-6 sm:gap-8 md:gap-10">
             {experiences.map((exp, i) => (
@@ -109,8 +110,8 @@ const Experience = () => {
           </div>
 
           {/* Detail panel for the active item */}
-          <div data-reveal className="lg:pt-1">
-            <div key={active} className="animate-fade-in">
+          <div data-reveal className="min-w-0">
+            <div key={active} className="animate-fade-in w-full">
               <p className="text-sm font-semibold uppercase tracking-[0.3em] text-primary sm:text-base">
                 {activeExp.company}
               </p>
@@ -119,18 +120,17 @@ const Experience = () => {
                   {activeExp.parentCompany}
                 </p>
               )}
-              <p className="mt-3 text-sm tracking-wide text-foreground/55">
-                {activeExp.location}
-              </p>
-              <p className="mt-1 text-sm font-medium tracking-wide text-foreground/80">
-                {activeExp.duration}
+              <p className="mt-3 flex flex-wrap items-center gap-x-2 text-sm tracking-wide text-foreground/55">
+                <span>{activeExp.location}</span>
+                <span aria-hidden="true" className="text-foreground/40">|</span>
+                <span className="font-medium text-foreground/80">{activeExp.duration}</span>
               </p>
               <div className="mt-6 h-px w-12 bg-primary" />
-              <ul className="exp-desc mt-6 space-y-3 text-sm leading-[1.7] text-foreground/75">
+              <ul className="exp-desc mt-5 space-y-2.5 text-sm leading-[1.7] text-foreground/75">
                 {activeExp.description.map((point, i) => (
                   <li key={i} className="flex gap-2.5">
                     <span className="mt-[0.5rem] h-1 w-1 flex-shrink-0 rounded-full bg-primary/70" />
-                    <span>{point}</span>
+                    <span className="text-justify">{point}</span>
                   </li>
                 ))}
               </ul>
