@@ -1,4 +1,4 @@
-import { Camera, Hospital, Radar, ScanFace, ScanSearch, Smile, Trophy, Vote, Boxes } from 'lucide-react';
+import { Camera, Hospital, Radar, ScanFace, ScanSearch, Smile, Trophy, Vote, Boxes, BrainCircuit, Database, MessagesSquare, Workflow } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 export type Project = {
@@ -12,7 +12,7 @@ export type Project = {
   image: string;
   link?: string;
   githubUrl?: string;
-  status?: 'Ongoing' | 'Completed';
+  status?: 'Ongoing' | 'Completed' | 'Details pending verification';
 };
 
 export const projects: Project[] = [
@@ -24,6 +24,10 @@ export const projects: Project[] = [
   { id: 'all-in-one-ocr', title: 'Intelligent OCR Processing', originalTitle: 'All In One — OCR App', shortDescription: 'A modular JavaScript application extracts text and images from multi-page documents, PDFs, and uploads.', fullDescription: 'JavaScript OCR web app with a modular architecture and responsive interface for structured, multi-page text and image extraction from documents, PDFs, and uploads.', features: ['JavaScript', 'OCR', 'Modular Architecture'], icon: ScanSearch, image: '/images/projects/ocr-cinematic.png', link: 'https://allinone-snowy.vercel.app/' },
   { id: 'brain-tumor-detection', title: 'AI Brain Tumor Detection', originalTitle: 'Brain Tumor Detection', shortDescription: 'A Django hospital application combines authentication, deep-learning tumor detection, and medical reporting.', fullDescription: 'Django-based hospital management system with authentication workflows and integrated deep-learning brain tumor detection and medical reporting.', features: ['Django', 'Deep Learning', 'Medical Imaging'], icon: Hospital, image: '/images/projects/brain-tumor-cinematic.png' },
   { id: 'premier-windows-erp', title: 'Enterprise ERP & Business Management', originalTitle: 'Premier Windows', shortDescription: 'An integrated business platform manages sales, quotations, inventory, payroll, finance, installation planning, and operations.', fullDescription: 'Premier Windows is an integrated business management platform. Verified modules include lead and client management, measurements, quotations, payment tracking, installation planning, inventory, QR-based stock management, vendor management, attendance, payroll, finance, and business analytics.', features: ['Leads & Clients', 'Measurements & Quotations', 'Payment Tracking', 'Installation Planning', 'Inventory & QR Stock', 'Vendors', 'Attendance & Payroll', 'Finance & Analytics'], icon: Boxes, image: '/images/projects/premier-windows-erp.png', status: 'Ongoing' },
+  { id: 'llm-powered-applications', title: 'LLM-Powered Applications', shortDescription: 'Implementation scope, development status, technologies, and project links are pending verification.', fullDescription: 'No implementation details or project links for this project were found in the repository. Its current development status and technical stack remain unverified.', features: [], icon: BrainCircuit, image: '/images/projects/llm-powered-applications.png', status: 'Details pending verification' },
+  { id: 'rag-knowledge-assistant', title: 'RAG-Based Knowledge Assistant', shortDescription: 'Implementation scope, development status, technologies, and project links are pending verification.', fullDescription: 'No implementation details or project links for this project were found in the repository. Its current development status and technical stack remain unverified.', features: [], icon: Database, image: '/images/projects/rag-assistant-concept.png', status: 'Details pending verification' },
+  { id: 'conversational-ai-chatbot', title: 'Conversational AI Chatbot', shortDescription: 'Implementation scope, development status, technologies, and project links are pending verification.', fullDescription: 'No implementation details or project links for this project were found in the repository. Its current development status and technical stack remain unverified.', features: [], icon: MessagesSquare, image: '/images/projects/llm-chatbot-concept.png', status: 'Details pending verification' },
+  { id: 'agentic-ai-automation', title: 'Agentic AI & Automation', shortDescription: 'Implementation scope, development status, technologies, and project links are pending verification.', fullDescription: 'No implementation details or project links for this project were found in the repository. Its current development status and technical stack remain unverified.', features: [], icon: Workflow, image: '/images/projects/agentic-ai-automation.png', status: 'Details pending verification' },
   { id: 'ai-election-prediction', title: 'AI Election Prediction', originalTitle: 'AI Election Prediction', shortDescription: 'Machine learning forecasts constituency outcomes from historical voting and demographic data, with confidence scoring and visual analytics.', fullDescription: 'A data-driven election forecasting system using historical voting data, demographic indicators, and sentiment signals to predict constituency-level outcomes with confidence scoring and interactive visual analytics.', features: ['Machine Learning', 'Forecasting', 'Data Analytics'], icon: Vote, image: '/images/projects/ai-election-cinematic.png', link: 'https://owlytics-election-prediction.vercel.app/' },
 ];
 
@@ -36,10 +40,7 @@ export interface ProjectDraft {
 }
 
 export const projectDrafts: ProjectDraft[] = [
-  { id: 'llm-powered-ai-chatbot', title: 'LLM-Powered AI Chatbot', image: '/images/projects/llm-chatbot-concept.png', status: 'Draft — not published', missing: ['Implemented scope', 'Description', 'Technology stack', 'Demo or repository link'] },
-  { id: 'rag-knowledge-assistant', title: 'RAG-Based Knowledge Assistant', image: '/images/projects/rag-assistant-concept.png', status: 'Draft — not published', missing: ['Implemented scope', 'Description', 'Technology stack', 'Demo or repository link'] },
   { id: 'full-stack-web-development', title: 'Full-Stack Web Development', image: '/images/projects/full-stack-concept.png', status: 'Draft — not published', missing: ['Specific implemented project', 'Description', 'Technology stack', 'Demo or repository link'] },
-  { id: 'multi-agent-ai-automation', title: 'Multi-Agent AI Automation', image: '/images/projects/multi-agent-concept.png', status: 'Draft — not published', missing: ['Implemented scope', 'Description', 'Technology stack', 'Demo or repository link'] },
   { id: 'ai-powered-lead-management', title: 'AI-Powered Lead Management', image: '/images/projects/premier-windows-erp.png', status: 'Draft — not published', missing: ['Confirmation of AI implementation', 'Description', 'Technology stack', 'Demo or repository link'] },
   { id: 'business-intelligence-analytics', title: 'Business Intelligence & Analytics', image: '/images/projects/premier-windows-erp.png', status: 'Draft — not published', missing: ['Specific implementation details', 'Technology stack', 'Demo or repository link'] },
 ];
