@@ -19,14 +19,18 @@ const TimelineItemComponent = ({
   index: number;
 }) => {
   const itemRef = useRef<HTMLDivElement>(null);
+  const contentRef = useRef<HTMLDivElement>(null);
+  const imageRef = useRef<HTMLDivElement>(null);
+  const isLeft = index % 2 === 0;
+  const imageMatchesContent = item.title === "Personal Journey" || item.title === "Skills";
 
   useEffect(() => {
     if (prefersReducedMotion()) return;
 
     const ctx = gsap.context(() => {
       gsap.fromTo(
-        itemRef.current,
-        { opacity: 0, x: index % 2 === 0 ? -100 : 100 },
+        contentRef.current,
+        { opacity: 0, x: isLeft ? -48 : 48 },
         {
           opacity: 1,
           x: 0,
@@ -39,20 +43,56 @@ const TimelineItemComponent = ({
           },
         },
       );
+      gsap.fromTo(
+        imageRef.current,
+        { opacity: 0, x: isLeft ? 48 : -48 },
+        {
+          opacity: 1,
+          x: 0,
+          delay: index * 0.05,
+          duration: 0.8,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: itemRef.current,
+            start: "top 85%",
+            toggleActions: "play none none reverse",
+          },
+        },
+      );
     }, itemRef);
 
     return () => ctx.revert();
-  }, [index]);
-
-  const isLeft = index % 2 === 0;
+  }, [index, isLeft]);
 
   return (
     <div
       ref={itemRef}
-      className={`flex flex-col gap-4 md:items-center md:gap-8 ${isLeft ? "md:flex-row" : "md:flex-row-reverse"}`}
+      className="grid gap-4 md:grid-cols-[minmax(0,1fr)_4rem_minmax(0,1fr)] md:items-center md:gap-8"
     >
-      <div className={`flex-1 ${isLeft ? "md:text-right" : "md:text-left"}`}>
-        <div className="inline-block p-4 transition-all duration-500 sm:p-6">
+      <div
+        ref={imageRef}
+        className={`timeline-image-frame overflow-hidden rounded-xl border border-primary/30 bg-background/70 shadow-[0_0_24px_hsl(var(--primary)/.08)] md:row-start-1 ${isLeft ? "md:col-start-3" : "md:col-start-1"} ${imageMatchesContent ? "timeline-image-fit-content md:self-stretch" : ""}`}
+      >
+        <img
+          src={item.image}
+          alt={item.imageAlt}
+          loading="lazy"
+          decoding="async"
+          className={`aspect-[16/10] w-full object-cover ${imageMatchesContent ? "md:aspect-auto md:h-full" : ""}`}
+        />
+      </div>
+
+      <div className="relative z-10 mx-auto shrink-0 md:col-start-2 md:row-start-1">
+        <div className="gradient-primary flex h-14 w-14 items-center justify-center rounded-full sm:h-16 sm:w-16">
+          <item.icon className="h-6 w-6 text-primary-foreground sm:h-7 sm:w-7" />
+        </div>
+      </div>
+
+      <div
+        ref={contentRef}
+        className={`min-w-0 md:row-start-1 ${isLeft ? "md:col-start-1 md:text-right" : "md:col-start-3 md:text-left"}`}
+      >
+        <div className="p-4 transition-all duration-500 sm:p-6">
           <h3 className="gradient-text mb-4 text-xl font-bold">{item.title}</h3>
           <ul className="space-y-2">
             {item.content.map((text, i) => {
@@ -84,14 +124,6 @@ const TimelineItemComponent = ({
           </ul>
         </div>
       </div>
-
-      <div className="relative z-10 shrink-0 self-center">
-        <div className="gradient-primary flex h-14 w-14 items-center justify-center rounded-full sm:h-16 sm:w-16">
-          <item.icon className="h-6 w-6 text-primary-foreground sm:h-7 sm:w-7" />
-        </div>
-      </div>
-
-      <div className="hidden flex-1 md:block" />
     </div>
   );
 };

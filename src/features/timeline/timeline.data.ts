@@ -3,6 +3,8 @@ import { Briefcase, GraduationCap, TrendingUp, Wrench, type LucideIcon } from "l
 export interface TimelineItem {
   icon: LucideIcon;
   title: string;
+  image: string;
+  imageAlt: string;
   content: string[];
 }
 
@@ -10,6 +12,8 @@ export const timelineData: TimelineItem[] = [
   {
     icon: GraduationCap,
     title: "Education",
+    image: "/images/timeline/education-journey.png",
+    imageAlt: "Study desk with graduation cap, engineering notebook, books, and AI coursework on a laptop",
     content: [
       "HSE - Child Jesus Matriculation Higher Secondary School, Unnamalaikadai [2018 - 2020]",
       "BE (CSE) - Bethlahem Institute of Engineering, Karungal [2020 - 2024]",
@@ -18,6 +22,8 @@ export const timelineData: TimelineItem[] = [
   {
     icon: Briefcase,
     title: "Career",
+    image: "/images/timeline/career-journey.png",
+    imageAlt: "AI developer workstation with computer vision dashboards and a collaborative technology office",
     content: [
       "2023 - Academic Project using Deep Learning",
       "2024 - Python/Django Intern",
@@ -28,6 +34,8 @@ export const timelineData: TimelineItem[] = [
   {
     icon: TrendingUp,
     title: "Personal Journey",
+    image: "/images/timeline/personal-journey.png",
+    imageAlt: "Illuminated path showing milestones of learning, collaboration, and professional growth toward a city skyline",
     content: [
       "2020 - Transitioned from school to engineering, building core technical foundations",
       "2023 - Achieved significant research milestones and actively explored career opportunities",
@@ -39,6 +47,8 @@ export const timelineData: TimelineItem[] = [
   {
     icon: Wrench,
     title: "Skills",
+    image: "/images/timeline/technical-skills.png",
+    imageAlt: "Developer workspace surrounded by AI, coding, database, cloud, computer vision, and streaming icons",
     content: [
       "- Frontend Development",
       "- Backend Development",

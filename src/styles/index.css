@@ -599,6 +599,9 @@ svg {
 @keyframes projects-fade-up { to { opacity:1; transform:translateY(0); } }
 @keyframes projects-card-rise { to { opacity:1; transform:translateY(0); } }
 @keyframes projects-image-curtain { to { transform:translateX(105%); } }
+@media(min-width:768px) {
+  .timeline-image-fit-content img { height:100%; aspect-ratio:auto; object-fit:cover; }
+}
 @media(prefers-reduced-motion:reduce) {
   .projects-heading-part,.projects-heading-underline,.projects-intro-reveal,.projects-viewall-reveal,
   .projects-section:not(.is-revealed) .projects-slide,.projects-section.is-revealed .projects-slide,
