@@ -563,6 +563,10 @@ svg {
 .project-view-all { color:hsl(var(--primary)); font-size:.9rem; font-weight:600; transition:color .2s ease, transform .2s ease; }
 .project-view-all:hover { color:white; transform:translateY(-1px); }
 .project-view-all:disabled { cursor:wait; opacity:.7; }
+.project-intro-copy { width:min(100%,43.75rem); margin-left:auto; }
+.project-intro-text { text-align:right; }
+.project-intro-line { display:block; }
+.project-intro-copy .project-view-all { display:block; margin:10px 0 0 auto; }
 .projects-viewport.is-expanded { grid-template-columns:repeat(4,minmax(0,1fr)); grid-auto-columns:unset; grid-auto-flow:row; grid-auto-rows:1fr; overflow:visible; cursor:default; touch-action:auto; scroll-snap-type:none; }
 .projects-viewport.is-expanded .projects-slide { scroll-snap-align:none; }
 .projects-viewport.is-expanded:not(.is-collapsing) .projects-slide { animation:project-grid-enter .38s ease both; }

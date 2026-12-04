@@ -79,8 +79,11 @@ const Projects = () => {
             <h2 className="text-3xl font-extrabold uppercase leading-[.98] tracking-[.04em] text-white sm:text-4xl md:text-5xl">My Work <span className="text-primary">&amp; Expertise</span></h2>
             <div className="mt-5 h-0.5 w-40 bg-gradient-to-r from-primary to-transparent" />
           </div>
-          <div className="flex max-w-xl flex-col items-end gap-3">
-            <p className="max-w-xl text-sm leading-[1.8] tracking-wide text-foreground/75 sm:text-base md:text-right">Showcasing my expertise in artificial intelligence, software engineering, and full-stack development through innovative, real-world solutions.</p>
+          <div className="project-intro-copy md:self-center md:translate-x-3 md:translate-y-2">
+            <p className="project-intro-text text-xs leading-[1.8] tracking-wide text-foreground/75 sm:text-sm">
+              <span className="project-intro-line">Showcasing my expertise in artificial intelligence, software engineering,</span>
+              <span className="project-intro-line">and full-stack development through innovative, real-world solutions.</span>
+            </p>
             <button
               type="button"
               aria-expanded={isExpanded}
