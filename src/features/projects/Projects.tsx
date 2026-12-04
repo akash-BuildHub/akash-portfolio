@@ -91,7 +91,6 @@ const Projects = () => {
 
   return (
     <section ref={sectionRef} id="projects" className={`projects-section relative overflow-hidden py-12 sm:py-16 md:py-20${hasRevealed ? ' is-revealed' : ''}`}>
-      <div className="projects-wave" aria-hidden="true" />
       <div className="container relative z-10 mx-auto px-4 sm:px-6">
         <header className="mb-8 flex flex-col gap-5 md:mb-10 md:flex-row md:items-end md:justify-between">
           <div>

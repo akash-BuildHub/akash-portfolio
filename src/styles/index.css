@@ -498,8 +498,6 @@ svg {
 }
 
 /* Projects section: local gold particle wave and cinematic portfolio cards. */
-.projects-section { background: radial-gradient(ellipse at 50% 45%, hsl(var(--primary) / .035), transparent 60%); }
-.projects-wave { position:absolute; inset:0; pointer-events:none; opacity:.42; background-image: radial-gradient(ellipse at 47% 24%, transparent 29%, hsl(var(--primary) / .7) 29.15%, transparent 29.5%), radial-gradient(ellipse at 88% 82%, transparent 28%, hsl(var(--primary) / .5) 28.12%, transparent 28.5%); mask-image: radial-gradient(ellipse at center, #000, transparent 75%); }
 .projects-viewport { display:grid; grid-auto-columns:calc((100% - 3 * 1rem) / 4); grid-auto-flow:column; gap:1rem; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; scroll-behavior:smooth; padding:1rem .3rem 1.2rem; }
 .projects-viewport::-webkit-scrollbar { display:none; }
 .projects-slide { min-width:0; scroll-snap-align:start; }
