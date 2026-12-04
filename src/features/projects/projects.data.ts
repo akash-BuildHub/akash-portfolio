@@ -1,6 +1,7 @@
 import { Camera, Hospital, Radar, ScanFace, ScanText, Smile, Trophy, Vote } from 'lucide-react';
 
 export interface Project {
+  id: string;
   title: string;
   year?: string;
   description: string;
@@ -9,10 +10,18 @@ export interface Project {
   /** Card cover in `public/images/projects/`; without one the card shows placeholder art built from `icon`. */
   image?: string;
   link?: string;
+  githubUrl?: string;
+  categories: ProjectCategory[];
+  featured?: boolean;
 }
+
+export type ProjectCategory = 'AI & ML' | 'Computer Vision' | 'Full Stack' | 'Enterprise' | 'Research';
 
 export const projects: Project[] = [
   {
+    id: 'ai-hrms-attendance',
+    featured: true,
+    categories: ['AI & ML', 'Computer Vision', 'Full Stack', 'Enterprise'],
     title: 'AI HRMS & Attendance',
     year: '2026',
     description:
@@ -22,6 +31,9 @@ export const projects: Project[] = [
     image: '/images/projects/ai-attendance-cinematic.png',
   },
   {
+    id: 'ai-election-prediction',
+    featured: true,
+    categories: ['AI & ML', 'Research'],
     title: 'AI Election Prediction',
     year: '2026',
     description:
@@ -32,6 +44,9 @@ export const projects: Project[] = [
     link: 'https://owlytics-election-prediction.vercel.app/',
   },
   {
+    id: 'cricket-shot-analysis',
+    featured: true,
+    categories: ['AI & ML', 'Computer Vision', 'Research'],
     title: 'Cricket Shot Analysis',
     year: '2026',
     description:
@@ -42,6 +57,8 @@ export const projects: Project[] = [
     link: 'https://ai-batting-classifier.vercel.app/',
   },
   {
+    id: 'ai-person-tracking',
+    categories: ['AI & ML', 'Computer Vision', 'Enterprise'],
     title: 'AI Person Tracking',
     year: '2026',
     description:
@@ -51,6 +68,8 @@ export const projects: Project[] = [
     image: '/images/projects/person-tracking-cinematic.png',
   },
   {
+    id: 'emotion-recognition',
+    categories: ['AI & ML', 'Computer Vision', 'Research'],
     title: 'Emotion Recognition',
     year: '2026',
     description:
@@ -61,6 +80,8 @@ export const projects: Project[] = [
     link: 'https://emotion-recognition-two.vercel.app/',
   },
   {
+    id: 'vision-snap-dataset-tool',
+    categories: ['Computer Vision', 'Full Stack', 'Research'],
     title: 'Vision Snap Dataset Tool',
     year: '2025',
     description:
@@ -71,6 +92,8 @@ export const projects: Project[] = [
     link: 'https://vision-snap-two.vercel.app/',
   },
   {
+    id: 'all-in-one-ocr',
+    categories: ['AI & ML', 'Full Stack'],
     title: 'All In One — OCR App',
     year: '2025',
     description:
@@ -81,6 +104,8 @@ export const projects: Project[] = [
     link: 'https://allinone-snowy.vercel.app/',
   },
   {
+    id: 'brain-tumor-detection',
+    categories: ['AI & ML', 'Full Stack', 'Research'],
     title: 'Brain Tumor Detection',
     year: '2024',
     description:
