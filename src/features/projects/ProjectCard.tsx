@@ -3,137 +3,28 @@ import type { Project } from './projects.data';
 
 interface ProjectCardProps {
   project: Project;
-  isActive: boolean;
-  onActivate: () => void;
-  onDeactivate: () => void;
-  /** A visual copy (for the looping row): kept out of the tab order. */
+  isActive?: boolean;
+  onActivate?: () => void;
+  onDeactivate?: () => void;
   isClone?: boolean;
   className?: string;
 }
 
-// White title with the last word in gold; on the gold active card it goes all dark.
-const renderTitle = (title: string, isActive: boolean) => {
-  if (isActive) return title;
-  const words = title.trim().split(/\s+/);
-  const last = words.pop();
-  return (
-    <>
-      {words.length > 0 && <span className="text-white">{words.join(' ')} </span>}
-      <span className="text-primary">{last}</span>
-    </>
-  );
-};
-
-const ProjectCard = ({
-  project,
-  isActive,
-  onActivate,
-  onDeactivate,
-  isClone = false,
-  className = '',
-}: ProjectCardProps) => {
-  const actionClass = `group/action absolute bottom-1.5 right-1.5 flex h-[52px] w-[52px] items-center justify-center rounded-full transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background ${
-    isActive
-      ? 'bg-primary text-primary-foreground'
-      : 'bg-white/[0.06] text-foreground hover:bg-primary hover:text-primary-foreground'
-  }`;
-  const arrow = (
-    <ArrowUpRight
-      className="h-5 w-5 transition-transform duration-300 group-hover/action:rotate-45"
-      strokeWidth={1.75}
-    />
-  );
-
-  return (
-    <article
-      onMouseEnter={onActivate}
-      onMouseLeave={onDeactivate}
-      // Keyboard focus lights the card too. Focus from a mouse click doesn't,
-      // so the gold never lingers once the pointer has left.
-      onFocus={(e) => e.target.matches(':focus-visible') && onActivate()}
-      onBlur={onDeactivate}
-      className={`project-card group relative ${className}`}
-    >
-      {/* Card body; the notch cut from its bottom-right corner holds the action */}
-      <div
-        className={`project-notch flex h-full flex-col overflow-hidden rounded-[1.75rem] transition-colors duration-500 ${
-          isActive ? 'bg-primary' : 'bg-white/[0.045]'
-        }`}
-      >
-        {/* Header: the title. It grows to fill the card, so the dividers of
-            cards in the same row line up whatever the title length. */}
-        <div className="flex-1 p-6 sm:p-7">
-          <h3
-            className={`truncate text-sm font-bold uppercase leading-snug tracking-wide sm:text-base ${
-              isActive ? 'text-primary-foreground' : ''
-            }`}
-          >
-            {renderTitle(project.title, isActive)}
-          </h3>
-        </div>
-
-        {/* Preview: the cover rests on a stack of two translucent sheets */}
-        <div
-          className={`relative h-52 shrink-0 border-t transition-colors duration-500 sm:h-60 ${
-            isActive ? 'border-primary-foreground/15' : 'border-white/10'
-          }`}
-        >
-          <div
-            aria-hidden="true"
-            className={`absolute inset-x-11 bottom-0 top-4 rounded-t-[1.125rem] transition duration-500 group-hover:-translate-y-1.5 ${
-              isActive ? 'bg-white/25' : 'bg-white/[0.05]'
-            }`}
-          />
-          <div
-            aria-hidden="true"
-            className={`absolute inset-x-5 bottom-0 top-7 rounded-t-[1.25rem] transition duration-500 group-hover:-translate-y-1 ${
-              isActive ? 'bg-white/40' : 'bg-white/[0.09]'
-            }`}
-          />
-          <div className="absolute inset-x-0 bottom-0 top-10 overflow-hidden rounded-t-[1.375rem]">
-            {project.image ? (
-              <img
-                src={project.image}
-                alt={`${project.title} preview`}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover object-center transition-transform duration-700 ease-smooth group-hover:scale-[1.04]"
-              />
-            ) : (
-              <div
-                aria-hidden="true"
-                className="project-art flex h-full w-full items-center justify-center"
-              >
-                <project.icon className="h-14 w-14 text-primary/80" strokeWidth={1.1} />
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* Action in the notch: the live demo, or — without one — just the
-          project's icon */}
+const ProjectCard = ({ project, isClone = false, className = '' }: ProjectCardProps) => (
+  <article className={`project-card group ${className}`}>
+    <div className="project-card-heading">
+      <span className="project-icon"><project.icon size={25} strokeWidth={1.7} /></span>
+      <h3>{project.title}</h3>
       {project.link ? (
-        <a
-          href={project.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label={`Open ${project.title} (opens in a new tab)`}
-          tabIndex={isClone ? -1 : undefined}
-          className={actionClass}
-        >
-          {arrow}
-        </a>
-      ) : (
-        <span
-          aria-hidden="true"
-          className="absolute bottom-1.5 right-1.5 flex h-[52px] w-[52px] items-center justify-center rounded-full bg-white/[0.04] text-foreground/40"
-        >
-          <project.icon className="h-5 w-5" strokeWidth={1.5} />
-        </span>
-      )}
-    </article>
-  );
-};
+        <a href={project.link} target="_blank" rel="noopener noreferrer" aria-label={`Open ${project.title} (opens in a new tab)`} tabIndex={isClone ? -1 : undefined} className="project-card-arrow"><ArrowUpRight size={19} /></a>
+      ) : <span className="project-card-arrow" aria-hidden="true"><ArrowUpRight size={19} /></span>}
+    </div>
+    <div className="project-card-image">
+      {project.image && <img src={project.image} alt={`${project.title} cinematic illustration`} loading="lazy" decoding="async" />}
+    </div>
+    <p className="project-card-description">{project.description}</p>
+    <div className="project-card-tags">{project.features.map((feature) => <span key={feature}>{feature}</span>)}</div>
+  </article>
+);
 
 export default ProjectCard;

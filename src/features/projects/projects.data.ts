@@ -19,7 +19,7 @@ export const projects: Project[] = [
       'AI-powered workforce platform integrating facial recognition, automated attendance, payroll-related workflows, and HR/admin dashboards. Powered by GPU face recognition (InsightFace + ONNX Runtime CUDA) and live multi-camera WebRTC streaming.',
     features: ['InsightFace', 'ONNX Runtime (CUDA)', 'FastAPI', 'WebRTC'],
     icon: ScanFace,
-    image: '/project_demo/ai-attendance-platform.webp',
+    image: '/project_demo/ai-attendance-cinematic.png',
   },
   {
     title: 'AI Election Prediction',
@@ -28,7 +28,7 @@ export const projects: Project[] = [
       'A data-driven election forecasting system that leverages machine learning models on historical voting data, demographic indicators, and sentiment signals to predict constituency-level outcomes with confidence scoring and interactive visual analytics.',
     features: ['Machine Learning', 'Forecasting', 'Data Analytics'],
     icon: Vote,
-    image: '/project_demo/ai-election-prediction.webp',
+    image: '/project_demo/ai-election-cinematic.png',
     link: 'https://owlytics-election-prediction.vercel.app/',
   },
   {
@@ -38,7 +38,7 @@ export const projects: Project[] = [
       'Cricket shot classifier built on a CNN-LSTM architecture with MobileNetV2 for video-based action recognition. Designed preprocessing and feature-engineering pipelines plus backend APIs for confidence scoring and performance tiering.',
     features: ['CNN-LSTM', 'MobileNetV2', 'FastAPI', 'Action Recognition'],
     icon: Trophy,
-    image: '/project_demo/ai-cricket-batting-analysis.webp',
+    image: '/project_demo/cricket-analysis-cinematic.png',
     link: 'https://ai-batting-classifier.vercel.app/',
   },
   {
@@ -48,7 +48,7 @@ export const projects: Project[] = [
       'Real-time person detection and multi-object tracking pipeline using YOLO, processing RTSP streams with optimized inference. Implements frame-wise analytics and unique person counting.',
     features: ['YOLO', 'Multi-Object Tracking', 'RTSP', 'Python'],
     icon: Radar,
-    image: '/project_demo/ai-person-tracking.png',
+    image: '/project_demo/person-tracking-cinematic.png',
   },
   {
     title: 'Emotion Recognition',
@@ -57,7 +57,7 @@ export const projects: Project[] = [
       'An AI-powered emotion recognition system that uses deep learning and computer vision to detect facial expressions in real time and classify emotions such as happiness, sadness, anger, and surprise, enabling intelligent sentiment analysis and human-computer interaction.',
     features: ['Deep Learning', 'Computer Vision', 'Emotion Detection'],
     icon: Smile,
-    image: '/project_demo/emotion-recognition.png',
+    image: '/project_demo/emotion-recognition-cinematic.png',
     link: 'https://emotion-recognition-two.vercel.app/',
   },
   {
@@ -67,7 +67,7 @@ export const projects: Project[] = [
       'Dataset-generation tool built in React with webcam capture, video frame extraction, and automated dataset packaging workflows for computer vision.',
     features: ['React', 'Webcam Capture', 'Dataset Automation'],
     icon: Camera,
-    image: '/project_demo/vision-snap.webp',
+    image: '/project_demo/vision-snap-cinematic.png',
     link: 'https://vision-snap-two.vercel.app/',
   },
   {
@@ -77,7 +77,7 @@ export const projects: Project[] = [
       'JavaScript OCR web app with a modular architecture and responsive UI for structured, multi-page text and image extraction from documents, PDFs, and uploads.',
     features: ['JavaScript', 'OCR', 'Modular Architecture'],
     icon: ScanText,
-    image: '/project_demo/all-in-one-ocr.webp',
+    image: '/project_demo/ocr-cinematic.png',
     link: 'https://allinone-snowy.vercel.app/',
   },
   {
@@ -87,6 +87,7 @@ export const projects: Project[] = [
       'Django-based hospital management system with authentication workflows and integrated deep-learning brain tumor detection and medical reporting.',
     features: ['Django', 'Deep Learning', 'Medical Imaging'],
     icon: Hospital,
-    image: '/project_demo/hospital-brain-tumor-detection.png',
+    image: '/project_demo/brain-tumor-cinematic.png',
   },
 ];
+
