@@ -1,5 +1,6 @@
-import { useRef, useState } from 'react';
+﻿import { useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, X, ExternalLink, Github } from 'lucide-react';
+import { useCallback, useEffect } from 'react';
 import ProjectCard from './ProjectCard';
 import { projects, type Project } from './projects.data';
 
@@ -7,14 +8,67 @@ const Projects = () => {
   const viewportRef = useRef<HTMLDivElement>(null);
   const drag = useRef({ active: false, startX: 0, scrollLeft: 0, moved: false });
   const [page, setPage] = useState(0);
+  const [pageStops, setPageStops] = useState<number[]>([0]);
+  const [isExpanded, setIsExpanded] = useState(false);
+  const [isCollapsing, setIsCollapsing] = useState(false);
   const [selected, setSelected] = useState<Project | null>(null);
-  const pages = Math.ceil(projects.length / 4);
+  const stopsRef = useRef<number[]>([0]);
+  const collapsedScrollRef = useRef(0);
+  const collapseTimerRef = useRef<number | undefined>(undefined);
+
+  const measureStops = useCallback(() => {
+    if (isExpanded) return;
+    const viewport = viewportRef.current;
+    const card = viewport?.querySelector<HTMLElement>('.projects-slide');
+    if (!viewport || !card || !projects.length) return;
+    const gap = Number.parseFloat(getComputedStyle(viewport).columnGap) || 0;
+    const step = card.getBoundingClientRect().width + gap;
+    const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+    const perPage = Math.max(1, Math.round((viewport.clientWidth + gap) / step));
+    const lastStart = Math.max(0, projects.length - perPage);
+    const starts = [0];
+    for (let start = perPage; start < lastStart; start += perPage) starts.push(start);
+    if (lastStart > 0 && starts[starts.length - 1] !== lastStart) starts.push(lastStart);
+    const positions = starts.map((start) => Math.min(start * step, maxScroll));
+    stopsRef.current = positions;
+    setPageStops(positions);
+    const nearest = positions.reduce((best, value, index) => Math.abs(value - viewport.scrollLeft) < Math.abs(positions[best] - viewport.scrollLeft) ? index : best, 0);
+    setPage(nearest);
+  }, [isExpanded]);
 
   const goTo = (index: number) => {
-    const next = (index + pages) % pages;
+    const viewport = viewportRef.current;
+    const stops = stopsRef.current;
+    if (!viewport || !stops.length) return;
+    const next = Math.max(0, Math.min(index, stops.length - 1));
     setPage(next);
-    viewportRef.current?.scrollTo({ left: next * viewportRef.current.clientWidth, behavior: 'smooth' });
+    viewport.scrollTo({ left: stops[next], behavior: 'smooth' });
   };
+
+  useEffect(() => {
+    const viewport = viewportRef.current;
+    if (!viewport) return;
+    measureStops();
+    const observer = new ResizeObserver(measureStops);
+    observer.observe(viewport);
+    window.addEventListener('resize', measureStops);
+    return () => { observer.disconnect(); window.removeEventListener('resize', measureStops); };
+  }, [measureStops]);
+
+  useEffect(() => {
+    if (isExpanded) return;
+    const frame = requestAnimationFrame(() => {
+      const viewport = viewportRef.current;
+      if (!viewport) return;
+      viewport.scrollLeft = collapsedScrollRef.current;
+      measureStops();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [isExpanded, measureStops]);
+
+  useEffect(() => () => {
+    if (collapseTimerRef.current !== undefined) window.clearTimeout(collapseTimerRef.current);
+  }, []);
 
   return (
     <section id="projects" className="projects-section relative overflow-hidden py-12 sm:py-16 md:py-20">
@@ -25,15 +79,37 @@ const Projects = () => {
             <h2 className="text-3xl font-extrabold uppercase leading-[.98] tracking-[.04em] text-white sm:text-4xl md:text-5xl">My Work <span className="text-primary">&amp; Expertise</span></h2>
             <div className="mt-5 h-0.5 w-40 bg-gradient-to-r from-primary to-transparent" />
           </div>
-          <p className="max-w-xl text-sm leading-[1.8] tracking-wide text-foreground/75 sm:text-base md:text-right">Exploring my work across artificial intelligence, software engineering, full-stack development, and real-world technology solutions.</p>
+          <div className="flex max-w-xl flex-col items-end gap-3">
+            <p className="max-w-xl text-sm leading-[1.8] tracking-wide text-foreground/75 sm:text-base md:text-right">Showcasing my expertise in artificial intelligence, software engineering, and full-stack development through innovative, real-world solutions.</p>
+            <button
+              type="button"
+              aria-expanded={isExpanded}
+              disabled={isCollapsing}
+              onClick={() => {
+                if (isExpanded) {
+                  setIsCollapsing(true);
+                  collapseTimerRef.current = window.setTimeout(() => {
+                    setIsExpanded(false);
+                    setIsCollapsing(false);
+                  }, 260);
+                  return;
+                }
+                if (viewportRef.current) collapsedScrollRef.current = viewportRef.current.scrollLeft;
+                setIsExpanded(true);
+              }}
+              className="project-view-all"
+            >
+              {isExpanded ? 'Show Less ↑' : 'View All Works ↗'}
+            </button>
+          </div>
         </header>
 
         <div className="relative">
-          {pages > 1 && <button type="button" aria-label="Previous projects" onClick={() => goTo(page - 1)} className="projects-nav left-2"><ArrowLeft size={18} /></button>}
+          {!isExpanded && pageStops.length > 1 && <button type="button" aria-label="Previous projects" disabled={page === 0} onClick={() => goTo(page - 1)} className="projects-nav left-2 disabled:cursor-not-allowed disabled:opacity-35"><ArrowLeft size={18} /></button>}
           <div
             ref={viewportRef}
             onPointerDown={(event) => {
-              if (event.pointerType === 'touch' || event.button !== 0) return;
+              if (isExpanded || event.pointerType === 'touch' || event.button !== 0) return;
               const el = event.currentTarget;
               drag.current = { active: true, startX: event.clientX, scrollLeft: el.scrollLeft, moved: false };
               el.classList.add('is-dragging');
@@ -54,24 +130,30 @@ const Projects = () => {
             onClickCapture={(event) => {
               if (drag.current.moved) { event.preventDefault(); event.stopPropagation(); drag.current.moved = false; }
             }}
-            onScroll={(event) => { const el = event.currentTarget; const next = Math.round(el.scrollLeft / el.clientWidth); if (next !== page) setPage(Math.min(next, pages - 1)); }}
-            className="projects-viewport"
-            aria-label="Project carousel"
+            onScroll={(event) => {
+              const position = event.currentTarget.scrollLeft;
+              const stops = stopsRef.current;
+              const nearest = stops.reduce((best, stop, index) => Math.abs(stop - position) < Math.abs(stops[best] - position) ? index : best, 0);
+              setPage((current) => current === nearest ? current : nearest);
+            }}
+            className={`projects-viewport${isExpanded ? ' is-expanded' : ''}${isCollapsing ? ' is-collapsing' : ''}`}
+            aria-label={isExpanded ? 'All projects' : 'Project carousel'}
           >
             {projects.map((project) => <div key={project.id} className="projects-slide"><ProjectCard project={project} onDetails={() => setSelected(project)} /></div>)}
           </div>
-          {pages > 1 && <button type="button" aria-label="Next projects" onClick={() => goTo(page + 1)} className="projects-nav right-2"><ArrowRight size={18} /></button>}
+          {!isExpanded && pageStops.length > 1 && <button type="button" aria-label="Next projects" disabled={page === pageStops.length - 1} onClick={() => goTo(page + 1)} className="projects-nav right-2 disabled:cursor-not-allowed disabled:opacity-35"><ArrowRight size={18} /></button>}
         </div>
-        {pages > 1 && <div className="mt-6 flex justify-center gap-2.5" role="tablist" aria-label="Project carousel pages">{Array.from({ length: pages }, (_, index) => <button key={index} type="button" role="tab" aria-label={'Go to project page ' + (index + 1)} aria-selected={page === index} onClick={() => goTo(index)} className={'h-2.5 rounded-full transition-all duration-300 ' + (page === index ? 'w-14 bg-primary shadow-[0_0_14px_hsl(var(--primary)/0.7)]' : 'w-10 bg-white/15 hover:bg-white/30')} />)}</div>}
+        {!isExpanded && pageStops.length > 1 && <div className="mt-6 flex justify-center gap-2.5" role="tablist" aria-label="Project carousel pages">{pageStops.map((_, index) => <button key={index} type="button" role="tab" aria-label={'Go to project page ' + (index + 1)} aria-selected={page === index} onClick={() => goTo(index)} className={'h-2.5 rounded-full transition-all duration-300 ' + (page === index ? 'w-14 bg-primary shadow-[0_0_14px_hsl(var(--primary)/0.7)]' : 'w-10 bg-white/15 hover:bg-white/30')} />)}</div>}
       </div>
       {selected && <div className="project-dialog-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null); }}><section role="dialog" aria-modal="true" aria-labelledby="project-dialog-title" className="project-dialog">
         <button type="button" className="project-dialog-close" aria-label="Close project details" onClick={() => setSelected(null)}><X /></button>
         <img className="project-dialog-image" src={selected.image} alt={selected.title} />
-        <div className="project-dialog-content"><p className="text-xs uppercase tracking-[.22em] text-primary">Project details{selected.status ? ` � ${selected.status}` : ""}</p><h3 id="project-dialog-title" className="mt-2 text-2xl font-bold text-white">{selected.title}</h3>{selected.originalTitle && <p className="mt-1 text-sm text-foreground/55">Originally: {selected.originalTitle}</p>}<p className="mt-4 leading-relaxed text-foreground/80">{selected.fullDescription}</p><h4 className="mt-5 font-semibold text-primary">Technology stack</h4><div className="mt-2 flex flex-wrap gap-2">{selected.features.map((item) => <span key={item} className="project-tag">{item}</span>)}</div><div className="mt-6 flex flex-wrap gap-3">{selected.githubUrl && <a className="project-link" href={selected.githubUrl} target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a>}{selected.link && <a className="project-link" href={selected.link} target="_blank" rel="noreferrer"><ExternalLink size={17}/> Live project</a>}</div></div>
+        <div className="project-dialog-content"><p className="text-xs uppercase tracking-[.22em] text-primary">Project details{selected.status ? ` · ${selected.status}` : ""}</p><h3 id="project-dialog-title" className="mt-2 text-2xl font-bold text-white">{selected.title}</h3>{selected.originalTitle && <p className="mt-1 text-sm text-foreground/55">Originally: {selected.originalTitle}</p>}<p className="mt-4 leading-relaxed text-foreground/80">{selected.fullDescription}</p><h4 className="mt-5 font-semibold text-primary">Technology stack</h4><div className="mt-2 flex flex-wrap gap-2">{selected.features.map((item) => <span key={item} className="project-tag">{item}</span>)}</div><div className="mt-6 flex flex-wrap gap-3">{selected.githubUrl && <a className="project-link" href={selected.githubUrl} target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a>}{selected.link && <a className="project-link" href={selected.link} target="_blank" rel="noreferrer"><ExternalLink size={17}/> Live project</a>}</div></div>
       </section></div>}
     </section>
   );
 };
 
 export default Projects;
+
 

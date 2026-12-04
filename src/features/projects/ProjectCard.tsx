@@ -1,4 +1,4 @@
-import { ArrowUpRight, Info } from 'lucide-react';
+import { ArrowUpRight } from 'lucide-react';
 import type { Project } from './projects.data';
 
 interface ProjectCardProps { project: Project; onDetails: () => void; }
@@ -8,7 +8,6 @@ const ProjectCard = ({ project, onDetails }: ProjectCardProps) => (
     <div className="project-card-heading">
       <span className="project-icon"><project.icon size={25} strokeWidth={1.7} /></span>
       <h3>{project.title}</h3>
-      <button type="button" onClick={onDetails} aria-label={`View ${project.title} details`} className="project-card-arrow"><Info size={18} /></button>
     </div>
     <div className="project-card-image"><img src={project.image} alt={`${project.title} illustration`} loading="lazy" decoding="async" /></div>
     <p className="project-card-description">{project.shortDescription}</p>
