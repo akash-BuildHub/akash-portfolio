@@ -113,7 +113,7 @@ const Projects = () => {
                   collapseTimerRef.current = window.setTimeout(() => {
                     setIsExpanded(false);
                     setIsCollapsing(false);
-                  }, 260);
+                  }, 340);
                   return;
                 }
                 if (viewportRef.current) collapsedScrollRef.current = viewportRef.current.scrollLeft;

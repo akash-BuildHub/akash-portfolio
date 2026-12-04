@@ -10,7 +10,7 @@ const ProjectCard = ({ project, onDetails }: ProjectCardProps) => (
       <h3>{project.title}</h3>
     </div>
     <div className="project-card-image"><img src={project.image} alt={`${project.title} illustration`} loading="lazy" decoding="async" /></div>
-    <p className="project-card-description">{project.shortDescription}</p>
+    <p className={`project-card-description${project.shortDescriptionAlignment ? ` project-card-description-${project.shortDescriptionAlignment}` : ''}`}>{project.shortDescription}</p>
     <div className="mt-auto flex justify-end pt-0.5"><button type="button" onClick={onDetails} className="project-details-link">Details <ArrowUpRight size={14} /></button></div>
   </article>
 );
