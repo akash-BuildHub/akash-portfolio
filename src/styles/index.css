@@ -541,3 +541,17 @@ svg {
 .projects-viewport { cursor:grab; touch-action:pan-x pan-y; }
 .projects-viewport.is-dragging { cursor:grabbing; scroll-behavior:auto; user-select:none; }
 
+/* Compact project cards: consistent content grid with no clipped summary. */
+.project-card { min-height:420px; gap:.5rem; padding:.7rem; }
+.project-card-heading { min-height:48px; }
+.project-icon { width:42px;height:42px; }
+.project-card-image { height:clamp(150px,12vw,170px); }
+.project-card-description { display:block; flex:1; min-height:0; max-height:none; overflow:visible; line-height:1.5; }
+.project-card-tags { min-height:2.1rem; }
+@media(max-width:639px) { .project-card { min-height:420px; gap:.5rem; padding:.7rem; } }
+/* Project cards use only title, image, summary and details action. */
+.project-card { min-height:340px; gap:.45rem; padding:.65rem; }
+.project-card-heading { min-height:46px; }
+.project-card-image { height:clamp(142px,11.5vw,160px); }
+.project-card-description { flex:1; }
+@media(max-width:639px) { .project-card { min-height:340px; gap:.45rem; padding:.65rem; } }

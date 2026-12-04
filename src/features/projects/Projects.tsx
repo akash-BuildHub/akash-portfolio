@@ -67,10 +67,11 @@ const Projects = () => {
       {selected && <div className="project-dialog-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null); }}><section role="dialog" aria-modal="true" aria-labelledby="project-dialog-title" className="project-dialog">
         <button type="button" className="project-dialog-close" aria-label="Close project details" onClick={() => setSelected(null)}><X /></button>
         <img className="project-dialog-image" src={selected.image} alt={selected.title} />
-        <div className="project-dialog-content"><p className="text-xs uppercase tracking-[.22em] text-primary">Project details Â· {selected.year}</p><h3 id="project-dialog-title" className="mt-2 text-2xl font-bold text-white">{selected.title}</h3><p className="mt-4 leading-relaxed text-foreground/80">{selected.description}</p><h4 className="mt-5 font-semibold text-primary">Technology stack</h4><div className="mt-2 flex flex-wrap gap-2">{selected.features.map((item) => <span key={item} className="project-tag">{item}</span>)}</div><div className="mt-6 flex flex-wrap gap-3">{selected.githubUrl && <a className="project-link" href={selected.githubUrl} target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a>}{selected.link && <a className="project-link" href={selected.link} target="_blank" rel="noreferrer"><ExternalLink size={17}/> Live project</a>}</div></div>
+        <div className="project-dialog-content"><p className="text-xs uppercase tracking-[.22em] text-primary">Project details{selected.status ? ` · ${selected.status}` : ""}</p><h3 id="project-dialog-title" className="mt-2 text-2xl font-bold text-white">{selected.title}</h3>{selected.originalTitle && <p className="mt-1 text-sm text-foreground/55">Originally: {selected.originalTitle}</p>}<p className="mt-4 leading-relaxed text-foreground/80">{selected.fullDescription}</p><h4 className="mt-5 font-semibold text-primary">Technology stack</h4><div className="mt-2 flex flex-wrap gap-2">{selected.features.map((item) => <span key={item} className="project-tag">{item}</span>)}</div><div className="mt-6 flex flex-wrap gap-3">{selected.githubUrl && <a className="project-link" href={selected.githubUrl} target="_blank" rel="noreferrer"><Github size={17}/> GitHub</a>}{selected.link && <a className="project-link" href={selected.link} target="_blank" rel="noreferrer"><ExternalLink size={17}/> Live project</a>}</div></div>
       </section></div>}
     </section>
   );
 };
 
 export default Projects;
+
