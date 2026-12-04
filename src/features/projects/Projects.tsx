@@ -66,10 +66,10 @@ const Projects = () => {
               key={index}
               type="button"
               role="tab"
-              aria-label={`Go to project page \${index + 1}`}
+              aria-label={`Go to project page ${index + 1}`}
               aria-selected={page === index}
               onClick={() => goTo(index)}
-              className={`h-2.5 rounded-full transition-all duration-300 \${page === index ? 'w-14 bg-primary shadow-[0_0_14px_hsl(var(--primary)/0.7)]' : 'w-10 bg-white/15 hover:bg-white/30'}`}
+              className={`h-2.5 rounded-full transition-all duration-300 ${page === index ? 'w-14 bg-primary shadow-[0_0_14px_hsl(var(--primary)/0.7)]' : 'w-10 bg-white/15 hover:bg-white/30'}`}
             />
           ))}
         </div>
@@ -79,4 +79,5 @@ const Projects = () => {
 };
 
 export default Projects;
+
 

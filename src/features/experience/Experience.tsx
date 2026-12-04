@@ -67,7 +67,7 @@ const Experience = () => {
         aria-hidden="true"
         className="pointer-events-none absolute inset-y-0 left-0 z-0 w-2/3 bg-left bg-contain bg-no-repeat opacity-10 sm:w-1/2 lg:w-2/5"
         style={{
-          backgroundImage: "url('/experience.png')",
+          backgroundImage: "url('/images/backgrounds/experience.png')",
           filter: "invert(1)",
           WebkitMaskImage:
             "linear-gradient(to right, rgba(0,0,0,1), transparent 85%)",

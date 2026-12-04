@@ -167,7 +167,7 @@ const Navbar = () => {
           aria-label="Scroll to top; double-tap to reload"
         >
           <img
-            src="/signature_logo_white.png"
+            src="/images/branding/signature-logo-white.png"
             alt="Akash signature logo"
             width={40}
             height={40}

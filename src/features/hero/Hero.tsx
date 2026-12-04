@@ -122,7 +122,7 @@ const Hero = ({ setShowTimeline }: HeroProps) => {
       >
         <div
           className="hero-portrait absolute left-0 top-[calc(12%-13vw)] aspect-[1000/1640] w-[107.77%] bg-cover bg-top bg-no-repeat brightness-[1.35] will-change-transform xl:left-[-17.96%]"
-          style={{ backgroundImage: "url('/akash_profile.jpeg')" }}
+          style={{ backgroundImage: "url('/images/profile/akash-profile.jpeg')" }}
         />
       </div>
 

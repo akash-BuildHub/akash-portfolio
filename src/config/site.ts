@@ -7,8 +7,8 @@ export const SITE = {
     "Akash portfolio showcasing AI development, Python projects, web solutions, and real-world engineering work.",
   keywords: "Akash, AI Developer, Python Developer, Portfolio, React, Machine Learning",
   /** Social preview image and JSON-LD photo, relative to the site origin. */
-  image: "/akash_profile.jpeg",
-  resumePath: "/akash_resume.pdf",
+  image: "/images/profile/akash-profile.jpeg",
+  resumePath: "/documents/akash-resume.pdf",
 } as const;
 
 export const CONTACT = {

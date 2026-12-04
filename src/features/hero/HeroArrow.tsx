@@ -1,5 +1,5 @@
 // The backdrop art is laid out in the portrait's own units — 1000 wide by 1640
-// tall, the aspect ratio of /akash_profile.jpeg — so the arrows can be placed
+// tall, the aspect ratio of /images/profile/akash-profile.jpeg — so the arrows can be placed
 // against the subject (head ≈ x 490–770, y 130–500; shoulders from y ≈ 500)
 // and keep that relationship at every breakpoint.
 const ART_W = 1000;
@@ -99,3 +99,4 @@ const HeroArrow = () => {
 };
 
 export default HeroArrow;
+
