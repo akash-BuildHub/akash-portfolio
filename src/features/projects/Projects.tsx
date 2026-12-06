@@ -1,5 +1,5 @@
 import { useRef, useState, type CSSProperties } from 'react';
-import { ArrowLeft, ArrowRight, X, ExternalLink, Github } from 'lucide-react';
+import { X, ExternalLink, Github } from 'lucide-react';
 import { useCallback, useEffect } from 'react';
 import ProjectCard from './ProjectCard';
 import { projects, type Project } from './projects.data';
@@ -150,7 +150,6 @@ const Projects = () => {
         </header>
 
         <div className="relative">
-          {!isExpanded && pageStops.length > 1 && <button type="button" aria-label="Previous projects" disabled={page === 0} onClick={() => goTo(page - 1)} className="projects-nav left-2 disabled:cursor-not-allowed disabled:opacity-35"><ArrowLeft size={18} /></button>}
           <div
             ref={viewportRef}
             onPointerDown={(event) => {
@@ -193,10 +192,10 @@ const Projects = () => {
                     <div key={featured.id} className="projects-slide projects-bento-slide" style={{ '--card-index': index } as CSSProperties}>
                       <article className="projects-bento-featured project-bento-surface">
                         <img className="projects-bento-featured-image" src={featured.image} alt={`${featured.title} illustration`} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
-                        <div className="projects-bento-featured-content">
+                        <div className={`projects-bento-featured-content${featured.id === 'ai-person-tracking' ? ' projects-person-tracking-copy' : ''}`}>
                           <span className="projects-bento-category"><featured.icon size={14} />{projectCategories[featured.id] ?? 'AI / Software'}</span>
-                          <h3>{featured.title}</h3>
-                          <p>{featured.shortDescription}</p>
+                          <h3 className={featured.id === 'ai-person-tracking' ? 'projects-bento-title-lines' : undefined}>{featured.title}</h3>
+                          <p className={featured.id === 'ai-person-tracking' ? 'projects-bento-description-full' : undefined}>{featured.shortDescription}</p>
                           <button type="button" onClick={() => setSelected(featured)} className="projects-bento-cta">View Project <ExternalLink size={15} /></button>
                         </div>
                       </article>
@@ -215,7 +214,6 @@ const Projects = () => {
                   );
                 })}
           </div>
-          {!isExpanded && pageStops.length > 1 && <button type="button" aria-label="Next projects" disabled={page === pageStops.length - 1} onClick={() => goTo(page + 1)} className="projects-nav right-2 disabled:cursor-not-allowed disabled:opacity-35"><ArrowRight size={18} /></button>}
         </div>
         {!isExpanded && pageStops.length > 1 && <div className="mt-6 flex justify-center gap-2.5" role="tablist" aria-label="Project carousel pages">{pageStops.map((_, index) => <button key={index} type="button" role="tab" aria-label={'Go to project page ' + (index + 1)} aria-selected={page === index} onClick={() => goTo(index)} className={'h-2.5 rounded-full transition-all duration-300 ' + (page === index ? 'w-14 bg-primary shadow-[0_0_14px_hsl(var(--primary)/0.7)]' : 'w-10 bg-white/15 hover:bg-white/30')} />)}</div>}
       </div>
