@@ -655,3 +655,18 @@ svg {
 @media(prefers-reduced-motion:reduce) {
   .project-bento-surface,.projects-bento-compact img { transition:none; }
 }
+
+/* One-time 3D cube turn for the Hero metric values. */
+.hero-stat-value { perspective:500px; }
+.hero-stat-number { transform-origin:center; backface-visibility:hidden; }
+.hero-stats.is-cube-animation-visible .hero-stat-number {
+  animation:hero-stat-cube-rotation 1500ms ease both;
+  animation-delay:calc(300ms + var(--stat-index) * 240ms);
+}
+@keyframes hero-stat-cube-rotation {
+  from { opacity:0; transform:rotateY(-90deg) translateZ(20px); }
+  to { opacity:1; transform:rotateY(0deg); }
+}
+@media(prefers-reduced-motion:reduce) {
+  .hero-stats.is-cube-animation-visible .hero-stat-number { animation:none; opacity:1; transform:none; }
+}

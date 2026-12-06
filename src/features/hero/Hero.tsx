@@ -22,6 +22,8 @@ const WATERMARK =
 
 const Hero = () => {
   const sectionRef = useRef<HTMLElement>(null);
+  const statsRef = useRef<HTMLDivElement>(null);
+  const hasAnimatedStatsRef = useRef(false);
   const [typedRole, setTypedRole] = useState(() =>
     prefersReducedMotion() ? ROLE : "",
   );
@@ -66,6 +68,26 @@ const Hero = () => {
     }, sectionRef);
 
     return () => ctx.revert();
+  }, []);
+
+  useEffect(() => {
+    const stats = statsRef.current;
+    if (!stats || prefersReducedMotion() || !("IntersectionObserver" in window)) return;
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting || hasAnimatedStatsRef.current) return;
+        hasAnimatedStatsRef.current = true;
+        stats.classList.add("is-cube-animation-visible");
+        observer.disconnect();
+      },
+      { threshold: 0.35 },
+    );
+
+    observer.observe(stats);
+    return () => {
+      observer.disconnect();
+    };
   }, []);
 
   // Typewriter effect for the role line.
@@ -182,7 +204,7 @@ const Hero = () => {
               <p>Think it, let the AI do it.</p>
             </div>
 
-            <div className="hero-reveal ml-0 mr-auto mt-8 grid w-full max-w-2xl justify-self-start text-left grid-cols-2 gap-y-5 sm:mt-10 sm:grid-cols-4 sm:gap-y-0">
+            <div ref={statsRef} className="hero-stats hero-reveal ml-0 mr-auto mt-8 grid w-full max-w-2xl justify-self-start text-left grid-cols-2 gap-y-5 sm:mt-10 sm:grid-cols-4 sm:gap-y-0">
               {[
                 { value: "2.5+", label: "Years of Experience" },
                 { value: "20+", label: "Projects Delivered" },
@@ -195,8 +217,8 @@ const Hero = () => {
                     index === 0 || index === 2 ? "border-l-0 pl-0" : "border-l pl-4"
                   } ${index === 0 ? "sm:border-l-0 sm:pl-0" : "sm:border-l sm:pl-5"}`}
                 >
-                  <p className="text-2xl font-semibold leading-none text-primary sm:text-3xl">
-                    {stat.value}
+                  <p className="hero-stat-value text-2xl font-semibold leading-none text-primary sm:text-3xl">
+                    <span className="hero-stat-number inline-block" style={{ "--stat-index": index } as CSSProperties}>{stat.value}</span>
                   </p>
                   <p className="mt-2 text-xs text-foreground/65 sm:text-sm">
                     {stat.label}
