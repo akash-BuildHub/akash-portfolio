@@ -5,6 +5,7 @@ import { SITE } from "@/config/site";
 import { prefersReducedMotion } from "@/lib/motion";
 
 const NAV_ITEMS = [
+  { label: "Home", id: "home" },
   { label: "About", id: "about" },
   { label: "Experience", id: "experience" },
   { label: "Projects", id: "projects" },
@@ -229,11 +230,16 @@ const Navbar = () => {
               <button
                 key={item.id}
                 onClick={() => scrollToSection(item.id)}
-                className={`py-2 text-left transition-colors hover:text-foreground ${
+                className={`group relative py-2 text-left transition-colors hover:text-foreground ${
                   activeSection === item.id ? "text-foreground" : "text-foreground/80"
                 }`}
               >
                 {item.label}
+                <span
+                  className={`absolute bottom-1 left-0 h-0.5 bg-primary transition-all duration-300 ${
+                    activeSection === item.id ? "w-full" : "w-0 group-hover:w-full"
+                  }`}
+                />
               </button>
             ))}
             <a

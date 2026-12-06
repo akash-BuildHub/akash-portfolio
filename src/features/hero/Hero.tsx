@@ -85,6 +85,7 @@ const Hero = () => {
   return (
     <section
       ref={sectionRef}
+      id="home"
       className="relative overflow-hidden pb-12 pt-24 sm:py-20 md:py-20 lg:min-h-[100svh] lg:py-0 lg:pt-24"
       aria-label="Hero section"
     >
