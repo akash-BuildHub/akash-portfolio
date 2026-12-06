@@ -194,7 +194,7 @@ const Navbar = () => {
               {item.label}
               <span
                 className={`absolute -bottom-1 left-0 h-0.5 bg-primary transition-all duration-300 ${
-                  activeSection === item.id ? "w-full" : "w-0 group-hover:w-full"
+                  activeSection === item.id ? "w-full opacity-100" : "w-0 opacity-40 group-hover:w-full"
                 }`}
               />
             </button>
@@ -237,7 +237,7 @@ const Navbar = () => {
                 {item.label}
                 <span
                   className={`absolute bottom-1 left-0 h-0.5 bg-primary transition-all duration-300 ${
-                    activeSection === item.id ? "w-full" : "w-0 group-hover:w-full"
+                    activeSection === item.id ? "w-full opacity-100" : "w-0 opacity-40 group-hover:w-full"
                   }`}
                 />
               </button>
