@@ -191,11 +191,9 @@ const About = () => {
             </div>
 
             {/* Right: short paragraph + numbered focus index */}
-            <div className="lg:pt-2">
+            <div>
               <p className="about-line text-sm leading-[1.9] tracking-wide text-foreground/60">
-                Specialize in deep learning, computer vision, and multi-object
-                tracking &mdash; building end-to-end AI systems and full-stack
-                business applications ready for real-world deployment.
+                I specialize in developing AI-powered systems, intelligent automation, and scalable full-stack applications, bridging advanced technology with real-world business needs.
               </p>
 
               <div className="mt-9 space-y-4 border-t border-border/60 pt-7">

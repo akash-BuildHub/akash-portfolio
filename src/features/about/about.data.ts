@@ -1,4 +1,4 @@
-import { Brain, BrainCircuit, Cpu, Eye, LayoutDashboard, type LucideIcon } from "lucide-react";
+import { BarChart3, Bot, BrainCircuit, Code2, Eye, Layers, type LucideIcon } from "lucide-react";
 
 // Headline split into colored segments so the typing effect can preserve the
 // two-tone styling while revealing one character at a time.
@@ -6,8 +6,7 @@ export const headlineSegments = [
   { text: "Hey, I'm ", className: "text-foreground/50" },
   { text: "Akash", className: "text-white" },
   {
-    text:
-      " — I build intelligent computer vision systems that transform visual data into ",
+    text: " \u2014 I build intelligent software applications that transform complex data into ",
     className: "text-foreground/50",
   },
   {
@@ -18,8 +17,9 @@ export const headlineSegments = [
 
 export const highlights: { icon: LucideIcon; label: string }[] = [
   { icon: BrainCircuit, label: "Artificial Intelligence" },
-  { icon: Cpu, label: "Machine Learning" },
-  { icon: Brain, label: "Deep Learning" },
+  { icon: Layers, label: "Machine & Deep Learning" },
   { icon: Eye, label: "Computer Vision" },
-  { icon: LayoutDashboard, label: "Business Applications" },
+  { icon: Bot, label: "Generative & Agentic AI" },
+  { icon: Code2, label: "Full-Stack Development" },
+  { icon: BarChart3, label: "Enterprise Business Solutions" },
 ];

@@ -130,8 +130,8 @@ const Hero = () => {
         Akash
       </span>
 
-      <div className="container relative z-10 mx-auto px-4 sm:px-6">
-        <div className="grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-[1fr_auto] lg:gap-16">
+      <div className="relative z-10 mx-auto w-full max-w-none px-4 sm:px-6 lg:px-[5.7vw]">
+        <div className="w-full max-w-none">
           {/* Left: editorial text column */}
           <div className="text-left">
             {/* Vertical indicator: dot + line + label */}
@@ -204,8 +204,8 @@ const Hero = () => {
               ))}
             </div>
 
-            <p className="hero-reveal mt-9 max-w-none text-xs uppercase leading-[1.8] tracking-[0.18em] text-foreground/55 sm:text-sm lg:whitespace-nowrap">
-              Designing, building, and deploying intelligent systems for real-world applications.
+            <p className="hero-reveal mt-9 block w-full max-w-none whitespace-normal [text-wrap:wrap] text-xs uppercase leading-[1.6] tracking-[0.18em] text-foreground/55 sm:text-sm">
+              TRANSFORMING INNOVATIVE IDEAS INTO INTELLIGENT, SCALABLE, AND HIGH-PERFORMANCE SOFTWARE SOLUTIONS THAT SOLVE REAL-WORLD CHALLENGES, ENHANCE BUSINESS EFFICIENCY, AND DRIVE TECHNOLOGICAL INNOVATION.
             </p>
           </div>
         </div>
