@@ -18,8 +18,8 @@ export const headlineSegments = [
 export const highlights: { icon: LucideIcon; label: string }[] = [
   { icon: BrainCircuit, label: "Artificial Intelligence" },
   { icon: Layers, label: "Machine & Deep Learning" },
-  { icon: Eye, label: "Computer Vision" },
   { icon: Bot, label: "Generative & Agentic AI" },
+  { icon: Eye, label: "Computer Vision" },
   { icon: Code2, label: "Full-Stack Development" },
   { icon: BarChart3, label: "Enterprise Business Solutions" },
 ];
