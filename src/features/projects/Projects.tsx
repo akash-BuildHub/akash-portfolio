@@ -4,6 +4,29 @@ import { useCallback, useEffect } from 'react';
 import ProjectCard from './ProjectCard';
 import { projects, type Project } from './projects.data';
 
+const featuredProjectIds = [
+  'ai-person-tracking',
+  'ai-hrms-attendance',
+  'emotion-recognition',
+  'cricket-shot-analysis',
+  'all-in-one-ocr',
+];
+const featuredProjectOrder = new Map(featuredProjectIds.map((id, index) => [id, index]));
+const carouselProjects = [
+  ...projects.filter((project) => featuredProjectOrder.has(project.id)).sort((a, b) => featuredProjectOrder.get(a.id)! - featuredProjectOrder.get(b.id)!),
+  ...projects.filter((project) => !featuredProjectOrder.has(project.id)),
+];
+const carouselGroups = Array.from({ length: Math.ceil(carouselProjects.length / 5) }, (_, index) =>
+  carouselProjects.slice(index * 5, index * 5 + 5),
+);
+const projectCategories: Record<string, string> = {
+  'ai-person-tracking': 'AI / Computer Vision',
+  'ai-hrms-attendance': 'HRMS / AI',
+  'emotion-recognition': 'AI / Computer Vision',
+  'cricket-shot-analysis': 'Sports AI',
+  'all-in-one-ocr': 'NLP / OCR',
+};
+
 const Projects = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -27,7 +50,8 @@ const Projects = () => {
     const step = card.getBoundingClientRect().width + gap;
     const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
     const perPage = Math.max(1, Math.round((viewport.clientWidth + gap) / step));
-    const lastStart = Math.max(0, projects.length - perPage);
+    const slideCount = viewport.querySelectorAll<HTMLElement>('.projects-slide').length;
+    const lastStart = Math.max(0, slideCount - perPage);
     const starts = [0];
     for (let start = perPage; start < lastStart; start += perPage) starts.push(start);
     if (lastStart > 0 && starts[starts.length - 1] !== lastStart) starts.push(lastStart);
@@ -157,10 +181,39 @@ const Projects = () => {
               const nearest = stops.reduce((best, stop, index) => Math.abs(stop - position) < Math.abs(stops[best] - position) ? index : best, 0);
               setPage((current) => current === nearest ? current : nearest);
             }}
-            className={`projects-viewport${isExpanded ? ' is-expanded' : ''}${isCollapsing ? ' is-collapsing' : ''}`}
+            className={`projects-viewport${isExpanded ? ' is-expanded' : ' projects-bento-viewport'}${isCollapsing ? ' is-collapsing' : ''}`}
             aria-label={isExpanded ? 'All projects' : 'Project carousel'}
           >
-            {projects.map((project, index) => <div key={project.id} className="projects-slide" style={{ '--card-index': index } as CSSProperties}><ProjectCard project={project} onDetails={() => setSelected(project)} /></div>)}
+            {isExpanded
+              ? projects.map((project, index) => <div key={project.id} className="projects-slide" style={{ '--card-index': index } as CSSProperties}><ProjectCard project={project} onDetails={() => setSelected(project)} /></div>)
+              : carouselGroups.map((group, index) => {
+                  const [featured, ...compact] = group;
+                  if (!featured) return null;
+                  return (
+                    <div key={featured.id} className="projects-slide projects-bento-slide" style={{ '--card-index': index } as CSSProperties}>
+                      <article className="projects-bento-featured project-bento-surface">
+                        <img className="projects-bento-featured-image" src={featured.image} alt={`${featured.title} illustration`} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+                        <div className="projects-bento-featured-content">
+                          <span className="projects-bento-category"><featured.icon size={14} />{projectCategories[featured.id] ?? 'AI / Software'}</span>
+                          <h3>{featured.title}</h3>
+                          <p>{featured.shortDescription}</p>
+                          <button type="button" onClick={() => setSelected(featured)} className="projects-bento-cta">View Project <ExternalLink size={15} /></button>
+                        </div>
+                      </article>
+                      <div className={`projects-bento-compact-grid${compact.length < 4 ? ' is-short' : ''}`}>
+                        {compact.map((project) => (
+                          <button key={project.id} type="button" onClick={() => setSelected(project)} className="projects-bento-compact project-bento-surface" aria-label={`View ${project.title} details`}>
+                            <img src={project.image} alt="" loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
+                            <span className="projects-bento-compact-content">
+                              <span className="projects-bento-category"><project.icon size={13} />{projectCategories[project.id] ?? 'AI / Software'}</span>
+                              <span className="projects-bento-compact-title">{project.title}</span>
+                            </span>
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
           </div>
           {!isExpanded && pageStops.length > 1 && <button type="button" aria-label="Next projects" disabled={page === pageStops.length - 1} onClick={() => goTo(page + 1)} className="projects-nav right-2 disabled:cursor-not-allowed disabled:opacity-35"><ArrowRight size={18} /></button>}
         </div>

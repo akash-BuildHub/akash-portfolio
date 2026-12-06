@@ -3,10 +3,6 @@ import { gsap } from "gsap";
 import { prefersReducedMotion } from "@/lib/motion";
 import HeroArrow from "./HeroArrow";
 
-interface HeroProps {
-  setShowTimeline: (show: boolean) => void;
-}
-
 const HEADLINE = "My Universe";
 const ROLE = "AI Developer";
 
@@ -22,24 +18,13 @@ const ART_BOX =
 // Centered; the left padding balances the letter-spacing after the last "H"
 // and the glyphs' uneven side bearings, so the letters sit optically centered.
 const WATERMARK =
-  "watermark-fade pointer-events-none absolute left-1/2 top-[45%] -z-0 -translate-x-1/2 -translate-y-1/2 scale-y-75 select-none whitespace-nowrap pl-[0.16em] text-[24vw] font-extrabold uppercase leading-none tracking-[0.1em] sm:top-[60%] lg:top-[78%]";
+  "watermark-fade pointer-events-none absolute bottom-[-3vw] left-1/2 top-auto -z-0 -translate-x-1/2 scale-y-75 select-none whitespace-nowrap pl-[0.16em] text-[24vw] font-extrabold uppercase leading-none tracking-[0.1em]";
 
-const Hero = ({ setShowTimeline }: HeroProps) => {
+const Hero = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const [typedRole, setTypedRole] = useState(() =>
     prefersReducedMotion() ? ROLE : "",
   );
-
-  const scrollToTimeline = () => {
-    setShowTimeline(true);
-    requestAnimationFrame(() => {
-      const section = document.getElementById("timeline");
-      section?.scrollIntoView({
-        behavior: prefersReducedMotion() ? "auto" : "smooth",
-        block: "start",
-      });
-    });
-  };
 
   // Entrance: staggered fade-up for the column + a character cascade on the headline.
   useEffect(() => {
@@ -100,7 +85,7 @@ const Hero = ({ setShowTimeline }: HeroProps) => {
   return (
     <section
       ref={sectionRef}
-      className="relative overflow-hidden pb-16 pt-28 sm:py-24 md:py-28 lg:min-h-[100svh] lg:py-32"
+      className="relative overflow-hidden pb-12 pt-24 sm:py-20 md:py-20 lg:min-h-[100svh] lg:py-0 lg:pt-24"
       aria-label="Hero section"
     >
       {/* Home backdrop, back to front. The photo box and the arrow's ART_BOX
@@ -192,22 +177,36 @@ const Hero = ({ setShowTimeline }: HeroProps) => {
               </h2>
             </div>
 
-            <div className="hero-reveal mt-6 max-w-md text-xs uppercase leading-[2.1] tracking-[0.18em] text-foreground/55 sm:text-sm">
+            <div className="hero-reveal mt-6 max-w-md text-xs uppercase leading-[1.8] tracking-[0.18em] text-foreground/55 sm:text-sm lg:max-w-none">
               <p>Think it, let the AI do it.</p>
-              <p className="mt-5">
-                Designing, building, and deploying intelligent systems for
-                real-world applications.
-              </p>
             </div>
 
-            <button
-              onClick={scrollToTimeline}
-              className="group mt-10 inline-flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.3em] text-primary transition sm:mt-12"
-              aria-label="Explore timeline section"
-            >
-              Explore
-              <span className="h-px w-10 bg-primary transition-all duration-300 group-hover:w-16" />
-            </button>
+            <div className="hero-reveal ml-0 mr-auto mt-8 grid w-full max-w-2xl justify-self-start text-left grid-cols-2 gap-y-5 sm:mt-10 sm:grid-cols-4 sm:gap-y-0">
+              {[
+                { value: "2.5+", label: "Years of Experience" },
+                { value: "20+", label: "Projects Delivered" },
+                { value: "10+", label: "Technologies" },
+                { value: "15+", label: "AI Solutions" },
+              ].map((stat, index) => (
+                <div
+                  key={stat.label}
+                  className={`border-primary/35 ${
+                    index === 0 || index === 2 ? "border-l-0 pl-0" : "border-l pl-4"
+                  } ${index === 0 ? "sm:border-l-0 sm:pl-0" : "sm:border-l sm:pl-5"}`}
+                >
+                  <p className="text-2xl font-semibold leading-none text-primary sm:text-3xl">
+                    {stat.value}
+                  </p>
+                  <p className="mt-2 text-xs text-foreground/65 sm:text-sm">
+                    {stat.label}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <p className="hero-reveal mt-9 max-w-none text-xs uppercase leading-[1.8] tracking-[0.18em] text-foreground/55 sm:text-sm lg:whitespace-nowrap">
+              Designing, building, and deploying intelligent systems for real-world applications.
+            </p>
           </div>
         </div>
       </div>

@@ -12,10 +12,9 @@ import { applyHomePageSeo } from "@/services/seo";
 
 interface HomePageProps {
   showTimeline: boolean;
-  setShowTimeline: (show: boolean) => void;
 }
 
-const HomePage = ({ showTimeline, setShowTimeline }: HomePageProps) => {
+const HomePage = ({ showTimeline }: HomePageProps) => {
   useEffect(() => {
     applyHomePageSeo();
   }, []);
@@ -30,7 +29,7 @@ const HomePage = ({ showTimeline, setShowTimeline }: HomePageProps) => {
       </a>
       <Navbar />
       <main id="main-content" className="px-1 space-y-2 sm:px-0 sm:space-y-0">
-        <Hero setShowTimeline={setShowTimeline} />
+        <Hero />
         <About />
         <Experience />
         <TechStacks />
